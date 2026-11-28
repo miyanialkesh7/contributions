@@ -160,6 +160,8 @@ def esc(s):
 
 
 def main():
+    (ROOT / 'data').mkdir(exist_ok=True)
+    (ROOT / 'site').mkdir(exist_ok=True)
     profile = api(f'/users/{USER}') or {}
     pr_cache = load_json(ROOT / 'data/pr-cache.json', {})
     repo_info = {}
